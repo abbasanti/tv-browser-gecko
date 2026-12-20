@@ -1,0 +1,56 @@
+name: Compilar APK Android TV (GeckoView)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+# Necesario para publicar el APK en la sección Releases
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Mostrar versión de Gradle
+        run: gradle --version
+
+      - name: Compilar APK Debug
+        run: gradle assembleDebug --no-daemon
+
+      - name: Renombrar APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk tv-browser-gecko.apk
+
+      - name: Subir APK como Artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-tv-browser-gecko-apk
+          path: tv-browser-gecko.apk
+          if-no-files-found: error
+
+      # Deja el APK siempre en la misma dirección de descarga (pestaña Releases del repo),
+      # cómodo para bajarlo directo desde la tele o el celular.
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Última versión
+          body: APK compilado automáticamente con cada cambio en el repositorio.
+          files: tv-browser-gecko.apk
