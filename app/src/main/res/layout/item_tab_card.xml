@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tabCardContainer"
+    android:layout_width="match_parent"
+    android:layout_height="220dp"
+    android:layout_margin="10dp"
+    android:background="@drawable/tab_card_bg"
+    android:focusable="true"
+    android:focusableInTouchMode="false"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Título de la pestaña. Se cierra con OK mantenido (menú) -->
+    <TextView
+        android:id="@+id/txtTabTitle"
+        android:layout_width="match_parent"
+        android:layout_height="26dp"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:text="Nueva pestaña"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Miniatura de la página -->
+    <ImageView
+        android:id="@+id/imgTabPreview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginVertical="6dp"
+        android:layout_weight="1"
+        android:background="#18181F"
+        android:contentDescription="Vista previa de pestaña"
+        android:scaleType="centerCrop" />
+
+    <!-- URL de la pestaña -->
+    <TextView
+        android:id="@+id/txtTabUrl"
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:text="https://www.google.com"
+        android:textColor="#9E9EA7"
+        android:textSize="12sp" />
+
+</LinearLayout>

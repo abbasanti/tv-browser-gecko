@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <LinearLayout
+        android:id="@+id/mainBrowserLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Barra de navegación optimizada para control remoto TV -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="#1E1E24"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <Button
+                android:id="@+id/btnBack"
+                style="@style/TvToolbarButton"
+                android:layout_width="42dp"
+                android:layout_height="40dp"
+                android:text="◀" />
+
+            <Button
+                android:id="@+id/btnForward"
+                style="@style/TvToolbarButton"
+                android:layout_width="42dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:text="▶" />
+
+            <Button
+                android:id="@+id/btnReload"
+                style="@style/TvToolbarButton"
+                android:layout_width="42dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:text="↻" />
+
+            <Button
+                android:id="@+id/btnHome"
+                style="@style/TvToolbarButton"
+                android:layout_width="42dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:text="⌂" />
+
+            <EditText
+                android:id="@+id/urlInput"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/url_box_bg"
+                android:hint="Escribe una URL o búsqueda..."
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:maxLines="1"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#9E9EA7"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnGo"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:paddingHorizontal="12dp"
+                android:text="Ir" />
+
+            <!-- Botón contador de pestañas estilo Chrome Android -->
+            <Button
+                android:id="@+id/btnTabsCount"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:paddingHorizontal="10dp"
+                android:text="[ 1 ]"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCursorMode"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:paddingHorizontal="10dp"
+                android:text="Puntero: ON" />
+
+            <Button
+                android:id="@+id/btnDesktopMode"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:paddingHorizontal="10dp"
+                android:text="PC: ON" />
+
+            <!-- Enviar un link desde el celular -->
+            <Button
+                android:id="@+id/btnSendLink"
+                style="@style/TvToolbarButton"
+                android:layout_width="42dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:text="📱" />
+
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:max="100"
+            android:progressTint="#3B82F6"
+            android:visibility="gone" />
+
+        <!-- Contenedor donde se muestra la sesión de Gecko de la pestaña activa -->
+        <FrameLayout
+            android:id="@+id/webViewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <org.mozilla.geckoview.GeckoView
+                android:id="@+id/geckoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Puntero virtual para navegar fácilmente con la cruceta del control de TV -->
+    <ImageView
+        android:id="@+id/cursorView"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:contentDescription="Puntero"
+        android:elevation="12dp"
+        android:src="@drawable/ic_cursor"
+        android:visibility="gone" />
+
+    <!-- Vista en cuadrícula de pestañas estilo Chrome de Android -->
+    <LinearLayout
+        android:id="@+id/tabSwitcherOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5121216"
+        android:clickable="true"
+        android:elevation="20dp"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="16dp">
+
+            <Button
+                android:id="@+id/btnNewTab"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:nextFocusDown="@id/rvTabs"
+                android:paddingHorizontal="18dp"
+                android:text="+ Nueva pestaña"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCloseAllTabs"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="12dp"
+                android:nextFocusDown="@id/rvTabs"
+                android:paddingHorizontal="16dp"
+                android:text="Cerrar todas" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/btnCloseSwitcher"
+                style="@style/TvToolbarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:nextFocusDown="@id/rvTabs"
+                android:paddingHorizontal="16dp"
+                android:text="Volver (Atrás)" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtTabsHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="OK abre la pestaña · Mantené OK para más opciones (cerrar, cerrar las demás)"
+            android:textColor="#9E9EA7"
+            android:textSize="13sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTabs"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:descendantFocusability="afterDescendants" />
+
+    </LinearLayout>
+
+    <!-- Pantalla con el código QR para enviar links desde el celular -->
+    <LinearLayout
+        android:id="@+id/sendOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5121216"
+        android:clickable="true"
+        android:elevation="25dp"
+        android:focusable="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enviar un link desde el celular"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSendHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Conectá el celular a la misma wifi, escaneá el código y pegá el link."
+            android:textColor="#9E9EA7"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/imgQr"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Código QR"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/txtSendAddress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#60A5FA"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnCloseSend"
+            style="@style/TvToolbarButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="16dp"
+            android:paddingHorizontal="16dp"
+            android:text="Volver (Atrás)" />
+
+    </LinearLayout>
+
+</FrameLayout>
