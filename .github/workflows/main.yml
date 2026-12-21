@@ -5,6 +5,10 @@ on:
   push:
     branches: [ main, master ]
 
+defaults:
+  run:
+    working-directory: tv-browser-gecko
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,10 +36,10 @@ jobs:
           chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace --rerun-tasks
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: tv-firefox-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: tv-browser-gecko/app/build/outputs/apk/debug/*.apk
