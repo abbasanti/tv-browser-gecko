@@ -5,10 +5,6 @@ on:
   push:
     branches: [ main, master ]
 
-defaults:
-  run:
-    working-directory: tv-browser-gecko
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,18 +24,23 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Ensure Gradle Wrapper exists
+      - name: Build Debug APK
         run: |
-          if [ ! -f ./gradlew ]; then
+          if [ -f ./gradlew ]; then
+            APP_DIR="."
+          elif [ -f ./tv-browser-gecko/gradlew ]; then
+            APP_DIR="./tv-browser-gecko"
+          else
+            APP_DIR="."
             gradle wrapper --gradle-version 8.9 --distribution-type bin
           fi
-          chmod +x ./gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace --rerun-tasks
+          cd "$APP_DIR"
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: tv-firefox-debug-apk
-          path: tv-browser-gecko/app/build/outputs/apk/debug/*.apk
+          path: '**/app/build/outputs/apk/debug/*.apk'
